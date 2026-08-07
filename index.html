@@ -63,12 +63,12 @@
 <body>
 <div class="wrap">
   <div class="header">
-    <div class="badge">READING COMPREHENSION QUIZ</div>
+    <div class="badge">READING COMPREHENSION QUIZ · VERIFIED</div>
     <h1 id="bookTitle">A to Z Mysteries</h1>
-    <p id="bookSub">Book Level 3.4~3.5 · 5권 · 총 48문제</p>
+    <p id="bookSub">3권 · 총 22문제 (원서 대조 검증 완료)</p>
   </div>
 
-  <div class="total-bar">전체 진행: <b id="totalProgress">0 / 5권 채점완료</b></div>
+  <div class="total-bar">전체 진행: <b id="totalProgress">0 / 3권 채점완료</b></div>
 
   <div class="tabs" id="tabs"></div>
 
@@ -98,8 +98,6 @@ const books = [
       {q:"How many books written by Wallis Wallace does Dink have?",options:["Twenty-four","Twenty-three","Twenty-five","Twenty-two"],answer:1},
       {q:"What is the name of the bookstore Wallis Wallace was coming to?",options:["The Book Nook","The Book Hook","The Book Corner","The Book Life"],answer:0},
       {q:"What is the name of the lady who was sitting in the back of the Book Nook?",options:["Mavis Green","Green Wallis","Green spider","Mavis spider"],answer:0},
-      {q:"What did Dink and his friends decide to do to find Wallis Wallace?",options:["To launch a search operation","To report to the police","Report to the city mayor","To call Wallis Wallace's family members"],answer:0},
-      {q:"Where did they finally find Wallis Wallace?",options:["In a hotel","In the market","In his/her house","Sleeping in the car"],answer:0},
       {q:"Where does Wallis Wallace live?",options:["In a castle in Rhode Island","In a castle on Green Lawn","In a castle in Maine","In Shangri-La"],answer:2}
     ]
   },
@@ -107,13 +105,11 @@ const books = [
     key:"b2", title:"The Canary Caper",
     questions:[
       {q:"Where are Dink and his friends planning to go today?",options:["Go to a picnic","Go to the market","Go to the movie","Go to the circus"],answer:3},
-      {q:"Why does Dink suddenly decide to go to Mrs. Davis's House?",options:["Her Canary, Mozart, has escaped","She is sick and needs to go to the Hospital","She has requested help for her garden","She has requested help with her kitchen"],answer:0},
       {q:"Why does Ruth Rose decide to leave early from the circus?",options:["Her mom needs her to help in the garden","Her mom needs her to help in the kitchen","Her mom needs her to watch Nate while she goes shopping","Her mom wants her to study"],answer:2},
       {q:"How many pets are missing in the town today?",options:["Three","One","Four","Two"],answer:2},
       {q:"Which pet of Mrs. Gwynn was missing?",options:["Parrot","Rabbit","Cat","Tiger"],answer:0},
       {q:"Which pet of Mrs. Pardue was missing?",options:["Parrot","Rabbit","Cat","Tiger"],answer:1},
       {q:"What is the name of the person who returned the canary?",options:["Mrs. Davis","Fred Little","Ruth Rose","Officer Fallon"],answer:1},
-      {q:"Who has stolen the pets?",options:["Mrs. Davis","Ruth Rose","Officer Fallon","Fred Little"],answer:3},
       {q:"What kind of work does Fred Little do in the circus?",options:["Clown","Tiger master","Rope jumper","Dancer"],answer:0},
       {q:"How many kittens has Tiger given birth to?",options:["Two","One","Three","Four"],answer:2}
     ]
@@ -123,44 +119,12 @@ const books = [
     questions:[
       {q:"Since when had Dink and his friends been riding the bus?",options:["Since yesterday","Since last night","Since evening","Since morning"],answer:3},
       {q:"Where were they going today?",options:["To Rhode Island to do fishing","To see a football match","To Maine to visit their friend","To participate in a book fair"],answer:2},
-      {q:"Ruth Rose likes to dress in one color. What color dress was she wearing today?",options:["Red","Green","Purple","Yellow"],answer:1},
       {q:"Who came to receive the kids at the bus stop?",options:["Wallis's mother","Wallis's father","Wallis's brother","Wallis's son"],answer:2},
       {q:"What is the name of the castle where Wallis lives?",options:["Moose Manor","Diamond Fish","Roose Manor","Tiger Nest"],answer:0},
       {q:"Who built the castle where Wallis lived?",options:["A football player","A movie star","A politician","A governor of a state"],answer:1},
-      {q:"When was the castle built where Wallis was living?",options:["In the 1840s","In the 1930s","In the 1750s","In 1975"],answer:1},
       {q:"After supper, what game did the grown-ups decide to play?",options:["Scrabble","Cards","Pushups","Video game"],answer:0},
       {q:"Who finally turned out to be a poacher?",options:["Ripley Pearce","Wallis Walker","Josh Wallis","Wallis Wallace"],answer:0},
       {q:"Who was the original owner of the castle?",options:["Emory Scott","Wallis Wallace","Ripley Pearce","Wallis Walker"],answer:0}
-    ]
-  },
-  {
-    key:"b4", title:"The Empty Envelope",
-    questions:[
-      {q:"How many letters has Mr. Dink received from a stranger?",options:["Four","Two","Five","One"],answer:2},
-      {q:"What is the name of the person for whom the letters were written?",options:["Doris Duncan","Doris David","Doris Han","David Duncan"],answer:0},
-      {q:"What game does Josh want to play with his friends?",options:["Football","Volleyball","Cycling","Hide and seek"],answer:1},
-      {q:"According to the woman who came to meet Dink, who had written those letters to her?",options:["Her father","Her mother","Her brother","Her daughter"],answer:1},
-      {q:"At what time does Doris Duncan decide to return in the evening to get her letters?",options:["Five o'clock","Six o'clock","Eight o'clock","Ten o'clock"],answer:2},
-      {q:"Who took the letters from Dink's table?",options:["Nate","Ruth Rose","Steggy","Josh"],answer:2},
-      {q:"For how much money did Ruth Rose agree to sell the letters back to Doris Duncan?",options:["Three hundred bucks","Four hundred bucks","Five hundred bucks","Seven hundred bucks"],answer:2},
-      {q:"Who had signed those letters?",options:["Mother","Father","Brother","Daughter"],answer:0},
-      {q:"Why did Otto Bird copy the wrong zip code?",options:["He does not know how to read","He broke his glasses","He was drunk at that time","He was in a hurry at that time"],answer:1},
-      {q:"To whom did officer Fallon return the stamp?",options:["Dink","Miss Painter","Ruth Rose","Doris Duncan"],answer:1}
-    ]
-  },
-  {
-    key:"b5", title:"The Haunted Hotel",
-    questions:[
-      {q:"What week was being celebrated at Green Lawn?",options:["Foliage week","Book week","Friendship week","Food week"],answer:0},
-      {q:"What did the kids see at the Shangri-La hotel street?",options:["Big traffic jam in front of the hotel","Police rushing into the Hotel","Fire in the hotel","People streaming out of the hotel with their luggage"],answer:3},
-      {q:"Who owned the hotel?",options:["Mr. Linkletter","Mr. Rail","Mr. and Mrs. Spivets","Mr. Eatch"],answer:2},
-      {q:"Who is trying to steal the hotel from Mr. and Mrs. Spivets?",options:["Three partners in the software company","Three partners in a football company","Three partners in the hotel industry","Three partners in a real estate company"],answer:3},
-      {q:"To whom did Mr. and Mrs. Spivets reveal the ghost scam?",options:["Dink and his friends","Mr. Linkletter","Mr. Rail","Mr. Eatch"],answer:0},
-      {q:"Who was still staying in the hotel despite the ghost scare?",options:["Mr. Eatch","Mr. Rail","Mr. and Mrs. Jeffers","Mr. and Mrs. Roock"],answer:2},
-      {q:"What did Mr. and Mrs. Spivets offer to Dink and his friends' families?",options:["Sleep in the hotel for one night","Go on vacation if a ghost is busted","Cash award for catching the ghost","Job in the hotel to help them"],answer:0},
-      {q:"Why did Mr. and Mrs. Jeffers play a ghost in the hotel?",options:["They like to do it for fun","They were hired to do so","They were rehearsing for a drama","They were pulling pranks on some guests"],answer:1},
-      {q:"What did Ruth Rose find in the envelope given to her by Mr. Spivets?",options:["Three plane tickets to Florida","Three passes to Disney Land","Three notes of USD $50","Three tickets to France"],answer:1},
-      {q:"What did Dink find in the envelope given to him by Mr. Spivets?",options:["Three thank you notes","Three ten-dollar bills and a note","Three hundred-dollar bills and a note","Three fifty-dollar bills and a note"],answer:3}
     ]
   }
 ];
