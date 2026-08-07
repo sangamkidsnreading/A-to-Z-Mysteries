@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A to Z Mysteries Quiz</title>
+<style>
+  :root{
+    --navy:#1a2140; --navy-2:#232c52; --accent:#5b8def;
+    --green:#2fbf71; --red:#e0556f; --gray:#8a91ab; --bg:#f2f4f9;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:'Segoe UI','Malgun Gothic',-apple-system,sans-serif;background:var(--bg);color:#1c2340;padding:24px 12px 60px;}
+  .wrap{max-width:780px;margin:0 auto;}
+  .header{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);border-radius:16px;padding:26px 20px;text-align:center;color:#fff;margin-bottom:16px;}
+  .badge{display:inline-block;font-size:12px;letter-spacing:1px;background:rgba(255,255,255,0.12);padding:6px 14px;border-radius:20px;margin-bottom:10px;color:#c7d2fe;}
+  .header h1{margin:0 0 4px;font-size:21px;}
+  .header p{margin:0;font-size:12.5px;color:#9aa4c7;}
+
+  .tabs{display:flex;gap:6px;margin-bottom:16px;overflow-x:auto;padding-bottom:4px;}
+  .tab-btn{flex:none;min-width:120px;padding:10px 10px;border:none;border-radius:10px;background:#fff;color:#4a5178;font-weight:700;font-size:12.5px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,0.06);white-space:nowrap;}
+  .tab-btn.active{background:var(--navy);color:#fff;}
+  .tab-btn .check{color:#4ade80;margin-left:4px;}
+
+  .book-panel{display:none;}
+  .book-panel.active{display:block;}
+
+  .q-card{background:#fff;border-radius:14px;padding:18px;margin-bottom:14px;box-shadow:0 1px 4px rgba(20,25,60,0.06);}
+  .q-title{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px;font-size:14.5px;font-weight:600;line-height:1.5;}
+  .q-num{flex:none;width:26px;height:26px;border-radius:8px;background:var(--navy);color:#fff;font-size:12.5px;display:flex;align-items:center;justify-content:center;font-weight:700;}
+  .options{display:flex;flex-direction:column;gap:8px;}
+  .opt{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1.5px solid #e4e7f2;border-radius:10px;cursor:pointer;font-size:13.5px;transition:all .12s;}
+  .opt:hover{border-color:var(--accent);}
+  .opt-letter{flex:none;width:20px;height:20px;border-radius:6px;background:#eef0f8;color:#606894;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+  .opt.selected{border-color:var(--accent);background:#eef3ff;}
+  .opt.selected .opt-letter{background:var(--accent);color:#fff;}
+  .opt.correct{border-color:var(--green);background:#eafbf1;}
+  .opt.correct .opt-letter{background:var(--green);color:#fff;}
+  .opt.wrong{border-color:var(--red);background:#fdeef1;}
+  .opt.wrong .opt-letter{background:var(--red);color:#fff;}
+
+  .grade-btn{display:block;width:100%;padding:14px;border:none;border-radius:12px;background:var(--gray);color:#fff;font-size:15px;font-weight:700;cursor:pointer;margin:10px 0 20px;}
+  .grade-btn.ready{background:var(--navy);}
+
+  .score-box{display:none;background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);border-radius:16px;padding:22px 18px;color:#fff;text-align:center;margin-bottom:20px;}
+  .score-box.show{display:block;}
+  .score-label{font-size:11px;letter-spacing:1px;color:#9aa4c7;margin-bottom:6px;}
+  .score-big{font-size:38px;font-weight:800;}
+  .score-big span{font-size:18px;color:#9aa4c7;font-weight:600;}
+  .score-percent{font-size:13px;color:#c7d2fe;margin-bottom:16px;}
+  .score-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:16px;}
+  .score-cell{background:rgba(255,255,255,0.08);border-radius:10px;padding:10px 4px;}
+  .score-cell .lbl{font-size:11px;color:#c7d2fe;margin-bottom:4px;}
+  .score-cell .val{font-size:18px;font-weight:800;}
+  .val.green{color:#4ade80;} .val.red{color:#f87171;} .val.gray{color:#c7d2fe;}
+  .retry-btn{width:100%;padding:12px;border:none;border-radius:10px;background:rgba(255,255,255,0.12);color:#fff;font-weight:700;font-size:14px;cursor:pointer;margin-top:6px;}
+  .retry-btn:hover{background:rgba(255,255,255,0.2);}
+
+  .total-bar{background:#fff;border-radius:12px;padding:12px 16px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#4a5178;box-shadow:0 1px 3px rgba(0,0,0,0.06);}
+  .total-bar b{color:var(--navy);}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <div class="badge">READING COMPREHENSION QUIZ</div>
+    <h1 id="bookTitle">A to Z Mysteries</h1>
+    <p id="bookSub">Book Level 3.4~3.5 · 5권 · 총 48문제</p>
+  </div>
+
+  <div class="total-bar">전체 진행: <b id="totalProgress">0 / 5권 채점완료</b></div>
+
+  <div class="tabs" id="tabs"></div>
+
+  <div id="panels"></div>
+  <button class="grade-btn" id="gradeBtn" onclick="grade()">채점하기 🎯</button>
+
+  <div class="score-box" id="scoreBox">
+    <div class="score-label">SCORE</div>
+    <div class="score-big" id="scoreBig">0<span>/10</span></div>
+    <div class="score-percent" id="scorePercent">정답률 0%</div>
+    <div class="score-grid">
+      <div class="score-cell"><div class="lbl">맞은 문제</div><div class="val green" id="cntCorrect">0</div></div>
+      <div class="score-cell"><div class="lbl">틀린 문제</div><div class="val red" id="cntWrong">0</div></div>
+      <div class="score-cell"><div class="lbl">미선택</div><div class="val gray" id="cntUnanswered">0</div></div>
+    </div>
+    <button class="retry-btn" onclick="resetQuiz()">💪 다시 도전해봐요!</button>
+  </div>
+</div>
+
+<script>
+const books = [
+  {
+    key:"b1", title:"The Absent Author",
+    questions:[
+      {q:"Who was visiting Green Lawn?",options:["Wallis Wallace","Walker Wallace","Green Mavis","Moose Manor"],answer:0},
+      {q:"Dink is packing his books. What does he want Wallis Wallace to do with the books?",options:["Gift them to other students","Stamp them","Sign them","Sell them in the market"],answer:2},
+      {q:"How many books written by Wallis Wallace does Dink have?",options:["Twenty-four","Twenty-three","Twenty-five","Twenty-two"],answer:1},
+      {q:"What is the name of the bookstore Wallis Wallace was coming to?",options:["The Book Nook","The Book Hook","The Book Corner","The Book Life"],answer:0},
+      {q:"What is the name of the lady who was sitting in the back of the Book Nook?",options:["Mavis Green","Green Wallis","Green spider","Mavis spider"],answer:0},
+      {q:"What did Dink and his friends decide to do to find Wallis Wallace?",options:["To launch a search operation","To report to the police","Report to the city mayor","To call Wallis Wallace's family members"],answer:0},
+      {q:"Where did they finally find Wallis Wallace?",options:["In a hotel","In the market","In his/her house","Sleeping in the car"],answer:0},
+      {q:"Where does Wallis Wallace live?",options:["In a castle in Rhode Island","In a castle on Green Lawn","In a castle in Maine","In Shangri-La"],answer:2}
+    ]
+  },
+  {
+    key:"b2", title:"The Canary Caper",
+    questions:[
+      {q:"Where are Dink and his friends planning to go today?",options:["Go to a picnic","Go to the market","Go to the movie","Go to the circus"],answer:3},
+      {q:"Why does Dink suddenly decide to go to Mrs. Davis's House?",options:["Her Canary, Mozart, has escaped","She is sick and needs to go to the Hospital","She has requested help for her garden","She has requested help with her kitchen"],answer:0},
+      {q:"Why does Ruth Rose decide to leave early from the circus?",options:["Her mom needs her to help in the garden","Her mom needs her to help in the kitchen","Her mom needs her to watch Nate while she goes shopping","Her mom wants her to study"],answer:2},
+      {q:"How many pets are missing in the town today?",options:["Three","One","Four","Two"],answer:2},
+      {q:"Which pet of Mrs. Gwynn was missing?",options:["Parrot","Rabbit","Cat","Tiger"],answer:0},
+      {q:"Which pet of Mrs. Pardue was missing?",options:["Parrot","Rabbit","Cat","Tiger"],answer:1},
+      {q:"What is the name of the person who returned the canary?",options:["Mrs. Davis","Fred Little","Ruth Rose","Officer Fallon"],answer:1},
+      {q:"Who has stolen the pets?",options:["Mrs. Davis","Ruth Rose","Officer Fallon","Fred Little"],answer:3},
+      {q:"What kind of work does Fred Little do in the circus?",options:["Clown","Tiger master","Rope jumper","Dancer"],answer:0},
+      {q:"How many kittens has Tiger given birth to?",options:["Two","One","Three","Four"],answer:2}
+    ]
+  },
+  {
+    key:"b3", title:"The Deadly Dungeon",
+    questions:[
+      {q:"Since when had Dink and his friends been riding the bus?",options:["Since yesterday","Since last night","Since evening","Since morning"],answer:3},
+      {q:"Where were they going today?",options:["To Rhode Island to do fishing","To see a football match","To Maine to visit their friend","To participate in a book fair"],answer:2},
+      {q:"Ruth Rose likes to dress in one color. What color dress was she wearing today?",options:["Red","Green","Purple","Yellow"],answer:1},
+      {q:"Who came to receive the kids at the bus stop?",options:["Wallis's mother","Wallis's father","Wallis's brother","Wallis's son"],answer:2},
+      {q:"What is the name of the castle where Wallis lives?",options:["Moose Manor","Diamond Fish","Roose Manor","Tiger Nest"],answer:0},
+      {q:"Who built the castle where Wallis lived?",options:["A football player","A movie star","A politician","A governor of a state"],answer:1},
+      {q:"When was the castle built where Wallis was living?",options:["In the 1840s","In the 1930s","In the 1750s","In 1975"],answer:1},
+      {q:"After supper, what game did the grown-ups decide to play?",options:["Scrabble","Cards","Pushups","Video game"],answer:0},
+      {q:"Who finally turned out to be a poacher?",options:["Ripley Pearce","Wallis Walker","Josh Wallis","Wallis Wallace"],answer:0},
+      {q:"Who was the original owner of the castle?",options:["Emory Scott","Wallis Wallace","Ripley Pearce","Wallis Walker"],answer:0}
+    ]
+  },
+  {
+    key:"b4", title:"The Empty Envelope",
+    questions:[
+      {q:"How many letters has Mr. Dink received from a stranger?",options:["Four","Two","Five","One"],answer:2},
+      {q:"What is the name of the person for whom the letters were written?",options:["Doris Duncan","Doris David","Doris Han","David Duncan"],answer:0},
+      {q:"What game does Josh want to play with his friends?",options:["Football","Volleyball","Cycling","Hide and seek"],answer:1},
+      {q:"According to the woman who came to meet Dink, who had written those letters to her?",options:["Her father","Her mother","Her brother","Her daughter"],answer:1},
+      {q:"At what time does Doris Duncan decide to return in the evening to get her letters?",options:["Five o'clock","Six o'clock","Eight o'clock","Ten o'clock"],answer:2},
+      {q:"Who took the letters from Dink's table?",options:["Nate","Ruth Rose","Steggy","Josh"],answer:2},
+      {q:"For how much money did Ruth Rose agree to sell the letters back to Doris Duncan?",options:["Three hundred bucks","Four hundred bucks","Five hundred bucks","Seven hundred bucks"],answer:2},
+      {q:"Who had signed those letters?",options:["Mother","Father","Brother","Daughter"],answer:0},
+      {q:"Why did Otto Bird copy the wrong zip code?",options:["He does not know how to read","He broke his glasses","He was drunk at that time","He was in a hurry at that time"],answer:1},
+      {q:"To whom did officer Fallon return the stamp?",options:["Dink","Miss Painter","Ruth Rose","Doris Duncan"],answer:1}
+    ]
+  },
+  {
+    key:"b5", title:"The Haunted Hotel",
+    questions:[
+      {q:"What week was being celebrated at Green Lawn?",options:["Foliage week","Book week","Friendship week","Food week"],answer:1},
+      {q:"What did the kids see at the Shangri-La hotel street?",options:["Big traffic jam in front of the hotel","Police rushing into the Hotel","Fire in the hotel","People streaming out of the hotel with their luggage"],answer:3},
+      {q:"Who owned the hotel?",options:["Mr. Linkletter","Mr. Rail","Mr. and Mrs. Spivets","Mr. Eatch"],answer:2},
+      {q:"Who is trying to steal the hotel from Mr. and Mrs. Spivets?",options:["Three partners in the software company","Three partners in a football company","Three partners in the hotel industry","Three partners in a real estate company"],answer:3},
+      {q:"To whom did Mr. and Mrs. Spivets reveal the ghost scam?",options:["Dink and his friends","Mr. Linkletter","Mr. Rail","Mr. Eatch"],answer:0},
+      {q:"Who was still staying in the hotel despite the ghost scare?",options:["Mr. Eatch","Mr. Rail","Mr. and Mrs. Jeffers","Mr. and Mrs. Roock"],answer:2},
+      {q:"What did Mr. and Mrs. Spivets offer to Dink and his friends' families?",options:["Sleep in the hotel for one night","Go on vacation if a ghost is busted","Cash award for catching the ghost","Job in the hotel to help them"],answer:0},
+      {q:"Why did Mr. and Mrs. Jeffers play a ghost in the hotel?",options:["They like to do it for fun","They were hired to do so","They were rehearsing for a drama","They were pulling pranks on some guests"],answer:1},
+      {q:"What did Ruth Rose find in the envelope given to her by Mr. Spivets?",options:["Three plane tickets to Florida","Three passes to Disney Land","Three notes of USD $50","Three tickets to France"],answer:1},
+      {q:"What did Dink find in the envelope given to him by Mr. Spivets?",options:["Three thank you notes","Three ten-dollar bills and a note","Three hundred-dollar bills and a note","Three fifty-dollar bills and a note"],answer:3}
+    ]
+  }
+];
+
+const letters = ["A","B","C","D"];
+let currentBook = books[0].key;
+let selections = {};
+let graded = {};
+books.forEach(b => { selections[b.key] = Array(b.questions.length).fill(null); graded[b.key] = false; });
+
+function getBook(key){ return books.find(b => b.key === key); }
+
+function renderTabs(){
+  const tabsEl = document.getElementById("tabs");
+  tabsEl.innerHTML = books.map(b => `
+    <button class="tab-btn ${b.key===currentBook?'active':''}" data-book="${b.key}" onclick="switchBook('${b.key}')">
+      ${b.title}${graded[b.key] ? '<span class="check">✓</span>' : ''}
+    </button>
+  `).join("");
+}
+
+function renderPanels(){
+  const panelsEl = document.getElementById("panels");
+  panelsEl.innerHTML = books.map(b => `<div class="book-panel ${b.key===currentBook?'active':''}" id="panel-${b.key}"></div>`).join("");
+  books.forEach(b => renderBook(b.key));
+}
+
+function renderBook(key){
+  const panel = document.getElementById("panel-"+key);
+  const book = getBook(key);
+  panel.innerHTML = book.questions.map((item, qi) => `
+    <div class="q-card">
+      <div class="q-title"><div class="q-num">${qi+1}</div><div>${item.q}</div></div>
+      <div class="options">
+        ${item.options.map((opt,oi) => `
+          <div class="opt" data-book="${key}" data-q="${qi}" data-o="${oi}" onclick="selectOpt(this)">
+            <div class="opt-letter">${letters[oi]}</div><div>${opt}</div>
+          </div>
+        `).join("")}
+      </div>
+    </div>
+  `).join("");
+}
+
+function selectOpt(el){
+  const book = el.dataset.book, qi = Number(el.dataset.q), oi = Number(el.dataset.o);
+  if(graded[book]) return;
+  selections[book][qi] = oi;
+  el.parentElement.querySelectorAll(".opt").forEach(s => s.classList.remove("selected"));
+  el.classList.add("selected");
+  updateGradeBtn();
+}
+
+function updateGradeBtn(){
+  const answered = selections[currentBook].some(v => v !== null);
+  document.getElementById("gradeBtn").classList.toggle("ready", answered);
+}
+
+function switchBook(key){
+  currentBook = key;
+  renderTabs();
+  document.querySelectorAll(".book-panel").forEach(p => p.classList.toggle("active", p.id === "panel-"+key));
+  document.getElementById("bookSub").textContent = `${getBook(key).title} · ${getBook(key).questions.length}문제`;
+  document.getElementById("scoreBox").classList.toggle("show", graded[key]);
+  if(graded[key]) showScore(key);
+  updateGradeBtn();
+}
+
+function grade(){
+  const key = currentBook, book = getBook(key), sel = selections[key];
+  let correct=0, wrong=0, unanswered=0;
+  book.questions.forEach((item, qi) => {
+    const opts = document.querySelectorAll(`.opt[data-book="${key}"][data-q="${qi}"]`);
+    if(sel[qi]===null) unanswered++;
+    else if(sel[qi]===item.answer) correct++;
+    else wrong++;
+    opts.forEach(o => {
+      const oi = Number(o.dataset.o);
+      if(oi===item.answer) o.classList.add("correct");
+      else if(oi===sel[qi]) o.classList.add("wrong");
+    });
+  });
+  graded[key] = true;
+  showScore(key, correct, wrong, unanswered);
+  renderTabs();
+  updateTotalProgress();
+}
+
+function showScore(key, correct, wrong, unanswered){
+  const book = getBook(key);
+  if(correct===undefined){
+    correct=0; wrong=0; unanswered=0;
+    book.questions.forEach((item, qi) => {
+      const v = selections[key][qi];
+      if(v===null) unanswered++;
+      else if(v===item.answer) correct++;
+      else wrong++;
+    });
+  }
+  document.getElementById("scoreBig").innerHTML = `${correct}<span>/${book.questions.length}</span>`;
+  document.getElementById("scorePercent").textContent = `정답률 ${Math.round(correct/book.questions.length*100)}%`;
+  document.getElementById("cntCorrect").textContent = correct;
+  document.getElementById("cntWrong").textContent = wrong;
+  document.getElementById("cntUnanswered").textContent = unanswered;
+  document.getElementById("scoreBox").classList.add("show");
+}
+
+function updateTotalProgress(){
+  const done = Object.values(graded).filter(Boolean).length;
+  document.getElementById("totalProgress").textContent = `${done} / ${books.length}권 채점완료`;
+}
+
+function resetQuiz(){
+  const key = currentBook;
+  selections[key] = Array(getBook(key).questions.length).fill(null);
+  graded[key] = false;
+  document.getElementById("scoreBox").classList.remove("show");
+  renderBook(key);
+  renderTabs();
+  updateGradeBtn();
+  updateTotalProgress();
+}
+
+renderTabs();
+renderPanels();
+updateTotalProgress();
+document.getElementById("bookSub").textContent = `${books[0].title} · ${books[0].questions.length}문제`;
+</script>
+</body>
+</html>
